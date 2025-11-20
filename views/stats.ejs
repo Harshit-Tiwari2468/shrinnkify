@@ -1,0 +1,13 @@
+<%- include("layout", { body: `
+<h1 class="text-2xl font-bold mb-4">Skrinkify Stats for ${link.code}</h1>
+
+<ul class="list-disc pl-5">
+  <li>Long URL: ${link.long_url}</li>
+  <li>Total clicks: ${link.total_clicks}</li>
+  <li>Created at: ${link.created_at.toISOString().split("T")[0]}</li>
+  <li>
+    Last clicked: ${link.last_clicked ?
+    link.last_clicked.toISOString().split("T")[0] : "-"}
+  </li>
+</ul>
+` }) %>

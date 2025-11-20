@@ -1,0 +1,57 @@
+<%- include("layout", { body: `
+<h1 class="text-2xl font-bold mb-4">Skrinkify Dashboard</h1>
+
+<form id="addForm" class="mb-6 space-y-2">
+  <input
+    type="url"
+    name="long_url"
+    placeholder="Enter URL"
+    required
+    class="p-2 border rounded w-full"
+  />
+  <input
+    type="text"
+    name="code"
+    placeholder="Custom code (optional)"
+    class="p-2 border rounded w-full"
+  />
+  <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+    Shorten
+  </button>
+</form>
+
+<table class="min-w-full bg-white border">
+  <thead>
+    <tr>
+      <th class="border p-2">Code</th>
+      <th class="border p-2">Target URL</th>
+      <th class="border p-2">Clicks</th>
+      <th class="border p-2">Last Clicked</th>
+      <th class="border p-2">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${links .map( link => `
+    <tr>
+      <td class="border p-2">${link.code}</td>
+      <td class="border p-2 truncate max-w-xs">${link.long_url}</td>
+      <td class="border p-2">${link.total_clicks}</td>
+      <td class="border p-2">
+        ${link.last_clicked ? link.last_clicked.toISOString().split("T")[0] :
+        "-"}
+      </td>
+      <td class="border p-2">
+        <button
+          class="delete-btn bg-red-500 text-white px-2 py-1 rounded"
+          data-code="${link.code}"
+        >
+          Delete
+        </button>
+      </td>
+    </tr>
+    ` ) .join("")}
+  </tbody>
+</table>
+
+<script src="/script.js"></script>
+` }) %>
